@@ -1,46 +1,47 @@
-import Taskform from './assets/Components/Taskform.jsx';
-import Progresstracker from './assets/Components/Progresstracker.jsx';
-import Tasklist from './assets/Components/Tasklist.jsx';
-import { useEffect, useState } from "react";
-import  "./Style.css";
+import React, { useEffect, useState } from 'react'
+import TaskForm from './assets/Components/Taskform.jsx'
+import TaskList from './assets/Components/Tasklist.jsx'
+import ProgressTracker from './assets/Components/Progresstracker.jsx'
+import './Style.css'
 export default function App() {
   const [tasks, setTasks] = useState([]);
 
-  useEffect(() => {
-    localStorage.setItem("tasks", JSON.stringify(tasks));
-  }, [tasks]);
+  useEffect(()=>{
+    localStorage.setItem("tasks",JSON.stringify(tasks))
+  });
 
-  const addTask = (task) => {
-    setTasks([...tasks, task]);
-  };
-  const updateTask = (updatedTask, index) => {
-  const newTasks = [...tasks];      // copy the tasks array
-  newTasks[index] = updatedTask;    // replace the task at the given index
-  setTasks(newTasks);               // update state
-};
+  const addTask = (task)=>{
+    setTasks([...tasks, task])
+  }
 
-const deleteTask = (index) => {
-  setTasks(tasks.filter((_, i) => i !== index)); 
-  // keep all tasks except the one with the matching index
-};
+  const updateTask = (updatedTask, index)=>{
+    const newtask = [...tasks];
+    newtask[index] = updatedTask;
+    setTasks(newtask);
+  }
 
+  const deleteTask = (index)=>{
+    setTasks(tasks.filter((_, i) => i !=index))
+   }
 
-return (
-  <div>
-    <h1>Task Focus</h1>
-    <p>Our friendly Task Manager</p>
+   const clearTasks = ()=>{
+    setTasks([]);
+   }
+  return (
+    <div className='App'>
+      <header>
+        <h1 className='title'>TaskBuddy</h1>
+        <p className='tagline'>Your friendly Task Manager</p>
+      </header>
+      <TaskForm addTask = {addTask}/>
+      <TaskList tasks = {tasks}
+      updateTask = {updateTask}
+      deleteTask = {deleteTask} />
+      <ProgressTracker tasks = {tasks} />
 
-    <Taskform addTask={addTask} />
+      {tasks.length>0 && (<button className='clear-btn' 
+      onClick={clearTasks}>Clear All Tasks</button>)}
+    </div>
 
-    <Tasklist
-      tasks={tasks}
-      updateTask={updateTask}
-      deleteTask={deleteTask}
-    />
-
-    <Progresstracker />
-
-    <button>Clear all tasks</button>
-  </div>
-)
+  )
 }
